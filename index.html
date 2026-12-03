@@ -1,22 +1,219 @@
-Hello world! 
-
-
-
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <style type="text/css">
-      .intfig { width: 600px; height: 400px; }
-    </style>
-  </head>
-  <body>
-    <h1>Welcome to My Personal Webpage</h1>
-    <p>Explore the data from my latest paper!</p>
-    <iframe class="intfig" src="wwt_figure/index.html">
-      <p>Unfortunately your browser doesn’t support iframes.</p>
-    </iframe>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nikolaus Sulzenauer \ Observational Astrophysics">
+<title>Nikolaus Sulzenauer | Observational Extragalactic Astrophysics</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18212b;--muted:#7b6c91;--accent:#945cab;--line:#7b6c91;--paper:#fff;--bg:#fff}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Helvetica',sans-serif;line-height:1.6}
+main{max-width:1000px;margin:0 auto;background:var(--paper);padding:12px 6vw 12px;box-shadow:0 0 35px rgba(0,0,0,.06)}
+header{padding-bottom:70px;padding-left:11px;padding-top:11px;margin-bottom:30px}
+h1{font-size:clamp(1rem,4vw,3.0rem);line-height:1.05;margin:0 0 6px}
+.role{font-size:1.2rem;color:var(--accent);font-weight:600}
+.meta{color:var(--muted);margin-top:10px;font-size:.95rem}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(4px);border-bottom:1px solid var(--line);z-index:5;padding:10px 0;margin-bottom:15px}
+nav a{margin-right:18px;font-size:.9rem;font-weight:600}
+section{margin:0 0 34px;font-size:.95rem}
+h2{font-size:1.25rem;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+p{margin:0 0 10px}
+ul{margin:8px 0 0;padding-left:22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px;margin-top:15px}
+.fact{border:3px solid var(--line);border-radius:10px;padding:12px 14px;background:rgba(150,110,150,.25)}
+.fact strong{display:block}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px}
+figure{margin:0;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(150,110,150,.25)}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9edf1}
+figcaption{padding:10px 12px;font-size:1.00rem;color:var(--ink)}
+.placeholder{height:100%;min-height:190px;display:grid;place-items:center;text-align:center;padding:25px;color:var(--muted)}
+footer{margin-top:45px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media(max-width:600px){main{padding:30px 20px}.meta{word-break:break-word}nav{overflow:auto;white-space:nowrap}}
+#lightbox {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 3vw;
+  background: rgba(0, 0, 0, .88);
+  z-index: 100;
+}
+#lightbox.open {
+  display: grid;
+}
+#lightbox img {
+  max-width: 98vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+#lightbox button {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 2.2rem;
+  cursor: pointer;
+}
+#lightbox #lightbox-caption {
+  display: block;
+  color: white;
+  font-size: 16px;
+  padding: 12px;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+<main>
+<header style="background-image: url(images/Drachenkurve0.jpg)">
+
+<img src="images/nikolaus_sulzenauer_portrait_3.jpg" alt="Portrait of Nikolaus Sulzenauer in nature" width=240px style="float: right; margin-left: 5px; margin-bottom: 5px; border-radius: 20px;">
+
+<h1>Nikolaus Sulzenauer</h1><p align="center">
+<div class="role">Observational Extragalactic Astrophysics</div>
+<div class="meta">&xcirc; <a href="https://www.mpifr-bonn.mpg.de/person/107526/8864666">Max Planck Institute for Radio Astronomy (MPIfR)</a> &xcirc; Bonn, Germany &xcirc; <a href="mailto:nsulzenauerATmpifr-bonn.mpg.de">nsulzenauer@mpifr-bonn.mpg.de</a> &xcirc; <a href="https://orcid.org/0000-0002-3187-1648" target="_blank">ORCID 0000-0002-3187-1648</a>  &xcirc; <a href="images/Nikolaus_Sulzenauer_CV_Oct2026.pdf">CV</a></div>
+</header>
+
+<nav aria-label="Page sections">
+<a href="#ri">Interests</a><a href="#education">Education</a><a href="#employment">Employment</a><a href="#collab">Collaborations</a><a href="#publications">Publications</a><a href="#milestones">Milestones</a><a href="#gallery">Gallery</a>
+</nav>
+
+<section id="ri"><h2>Research &amp; Interests</h2>
+
+<p align="justify">Hi, I'm Nikolaus, and I am fascinated by looking back in time. Currently, I am trying to solve the enigma of high-redshift massive galaxy transformations using deep multi-wavelength imaging and spectroscopy. I focus on tracers of cold gas and dust—the building blocks of new stars and planets—to study what influence cosmic structure has on galaxies. With this approach, I successfully discovered dozens of new galaxies in the distant Universe.</p>
+<div class="facts"><div class="fact">
+	<strong>Research</strong>⏺ Galaxy formation/evolution/transformation ⏺ Submillimeter galaxies/high-redshift groups and protoclusters ⏺ Dust and star-formation ⏺ Interstellar medium/circumgalactic medium conditions ⏺ Gas mass tracers</div><div class="fact">
+	<strong>Observations</strong> ⏺ Faint ionic/atomic/molecular lines with ALMA ⏺ APEX-AMKID dust continuum maps ⏺ Spectral imaging with NOEMA ⏺ Archival studies including space telescope data ⏺ Utilizing strong gravitational lensing </div><div class="fact">
+	<strong>Expertise</strong> ⏺ Redshifts and blind spectral line search ⏺ Dust continuum Bayesian parameter estimation ⏺ Multi-wavelength SED fitting ⏺ Galaxy interactions/mergers/large-scale structure kinemetry ⏺ CO-SLED analysis</div></div>
+</section>
+<section id="education"><h2>Education</h2><ul>
+<li><strong>Ph.D. in Astronomy and Astrophysics</strong> &mdash; University of Bonn. Advisors: Axel Weiß, Prof. Amélie Saintonge &amp; Prof. Frank Bigiel, <i>ongoing.</i></li>
+<li><strong>M.Sc. in Astronomy</strong> &mdash; University of Vienna. Advisors: Helmut Dannerbauer, Prof. Bodo Ziegler, 2020.</li>
+<li><strong>B.Sc. in Astronomy</strong> &mdash; University of Vienna. Advisor: Prof. Gerhard Hensler, 2018.</li>
+</ul></section>
+<section id="employment"><h2>Employment</h2><ul>
+<li><strong>2026&ndash;currently</strong> &mdash; Research assistant, Max Planck Institute for Radio Astronomy, Bonn.</li>
+<li><strong>2020&ndash;2026</strong> &mdash; Ph.D. researcher, Max Planck Institute for Radio Astronomy, Bonn.</li>
+<li><strong>2018&ndash;2019</strong> &mdash; Teaching Assistant, Faculty of Earth Sciences, Geography and Astronomy, University of Vienna. </li>
+<li><strong>2014&ndash;2018</strong> &mdash; Student Tutor, Faculty of Earth Sciences, Geography and Astronomy, University of Vienna.</li>
+</ul></section>
+
+<section id="collab"><h2>Collaborations</h2><ul>
+<li><a href="https://sites.google.com/view/obscos/research/spt-smg">South Pole Telescope (SPT-SMG) collaboration</a> (PI: J. Vieira).</li>
+<li><a href="https://sfb1601.astro.uni-koeln.de" target="_blank">Habitats of Massive Stars Across Cosmic Time</a>/Collaborative Research Center (SFB1601/C1; PI: A. Weiß)</li>
+<li>Ultrabright NIR/MIR-selected galaxies on the sky collaboration (PI: H. Dannerbauer).</li>
+
+</ul></section>
+
+
+
+<section id="publications"><h2>Key Publications</h2><ul>
+<li><i>Molecular gas, dust, and stars in the 1.5&lt;z&lt;4.7 large-scale structure projection SPT0303−59.</i><a href="" target="_blank"> [in prep].</a> </li>
+
+<li><i>SPT-3G and Euclid: SPT-CL J0111 - a massive SZ-selected galaxy cluster at z=2.92.</i><a href="https://scixplorer.org/abs/2026arXiv261138344B/abstract" target="_blank"> [submitted].</a> </li>
+
+<li><i>Bright [CII]158μm Streamers as a Beacon for Giant Galaxy Formation in SPT2349-56 at z=4.3.</i><a href="https://iopscience.iop.org/article/10.3847/1538-4357/ae2ff0" target="_blank"> ApJ (2026).</a> </li>
+
+<li><i>A Large Molecular Gas Reservoir in the Protocluster SPT2349−56 at z=4.3.</i><a href="https://iopscience.iop.org/article/10.3847/2041-8213/adb8d8" target="_blank"> ApJ (2025).</a> </li>
+
+<li><i>A 100 Mpc² Structure Traced by Hyperluminous Galaxies around a Massive z=2.85 Protocluster.</i><a href="https://iopscience.iop.org/article/10.3847/1538-4357/adb834" target="_blank"> ApJ (2025).</a> </li>
+
+<li><i>Kinematic Analysis of z = 4.3 Galaxies in the SPT2349–56 Protocluster Core.</i><a href="https://iopscience.iop.org/article/10.3847/1538-4357/ad7bb4" target="_blank"> ApJ (2024).</a> </li>
+
+<li><i>Observations of neutral carbon in 29 lensed DSFGs and the comparison of gas mass tracers.</i><a href="https://www.aanda.org/articles/aa/full_html/2023/08/aa46449-23/aa46449-23.html" target="_blank"> A&amp;A (2023).</a> </li>
+
+<li><i>Milky Way-like Gas Excitation in an Ultrabright Submillimeter Galaxy at z=1.6.</i><a href="https://iopscience.iop.org/article/10.3847/2041-8213/ac2eba" target="_blank"> ApJL (2021).</a> </li>
+
+</ul></section>
+
+
+<section id="milestones"><h2>Milestones &amp; Public Outreach</h2><ul>
+<li><strong>2026/November:</strong> Writing a section for the paper on the most distant galaxy cluster at z=2.92 (294 co-authors!)</li>
+<li><strong>2026/September:</strong> Invited colloquium talk at Chalmers University of Technlogy in Gothenburg/Sweden.</li>
+<li><strong>2026/May:</strong> Public outreach (MPIfR/radio interviews/newspapers/online talkshow) on massive galaxy formation.</li>
+<li><strong>2026/February:</strong> Lead author publication is accepted in ApJ.</li>
+<li><strong>2025/October:</strong> Public talk at Cologne's Astronomy on Tap - Halloween edition: ``Untote Galaxien''.</li>
+<li><strong>2023/June:</strong> Public talk at Bonn's Astronomy on Tap - ``Pareidolie im frühen Universum''.</li>
+<li><strong>2022/August:</strong> First collaboration meeting in NYC and three-week observing trip to APEX/Chile.</li>
+<li><strong>2021/December:</strong> Press release on the discovery of an early Universe ``Milky Way twin''.</li>
+<li><strong>2021/December:</strong> Lead author publication is accepted in ApJ Letters.</li>
+<li><strong>2017/October:</strong> First light for a new large-format <a href="https://backend.univie.ac.at/fileadmin/user_upload/fak_geowissenschaften/images/forschungsportal/Nordkuppel_Bericht-Nordkuppel.pdf" target="_blank" >CCD camera</a> at the Vienna University Observatory.</li>
+<li><strong>2012/January:</strong> Tenth prize at Hubble’s Hidden Treasures competition for starbursting <a href="https://esahubble.org/projects/fits_liberator/fitsimages/nikolaus_sulzenauer_ic_10/" target="_blank">dwarf galaxy IC10</a>.</li>
+<li><strong>2010/May & Oct.:</strong> Astronomy Picture of the Day (APOD) featuring <a href="https://apod.nasa.gov/apod/ap100517.html" target="_blank">NGC4631</a> and <a href="https://apod.nasa.gov/apod/ap101011.html" target="_blank">NGC2683</a>.</li>
+</ul></section>
+
+
+<section id="gallery"><h2>Image Gallery</h2>
+<div class="gallery">
+
+<figure><img src="images/pr_spt0111_nikolaus_sulzenauer_2026_crop_small.png" alt="SPT0111, the most distant galaxy cluster at z=2.92" loading="lazy"><figcaption id="lightbox-caption">The first clusters</figcaption></figure>
+<figure><img src="images/spt2349_tidal_streamers_background.png" alt="One of the brightest galaxies on the sky" loading="lazy"><figcaption>A cascading collapse</figcaption></figure>
+<figure><img src="images/csh.jpg" alt="One of the brightest galaxies on the sky" loading="lazy"><figcaption>Cosmic Seahorse</figcaption></figure>
+<figure><img src="images/lab.jpg" alt="Neutral hydrogen streaming off the Magellanic Clouds" loading="lazy"><figcaption id="lightbox-caption">Magellanic Stream</figcaption></figure>
+<figure><img src="images/montage_vienna_little_telescope.jpg" alt="Tutoring with the Vienna Little Telescope" loading="lazy"><figcaption>Tutoring with the vlt</figcaption></figure>
+<figure><img src="images/cosmi_barracuda.png" alt="One of the brightest galaxies on the sky" loading="lazy"><figcaption>Cosmic Barracuda</figcaption></figure>
+<figure><img src="images/IMG_6950.jpg" alt="The Milky Way over Sequitor" loading="lazy"><figcaption>The Milky Way over Sequitor</figcaption></figure>
+<figure><img src="images/vlt.png" alt="Nightfall over the Vienna Little Telescope" loading="lazy"><figcaption>The Vienna Little Telescope</figcaption></figure>
+<figure><img src="images/Drachenkurve1.jpg" alt="As below so above..." loading="lazy"><figcaption>Hic sunt dracones</figcaption></figure>
+
+</div></section>
+
+<img src="images/Drachenkurve0small.jpg" alt="Drachenkurve" width=80px style="float: right; margin-left: 1px; margin-top: -20px"></img>
+
+<footer>
+© Nikolaus Sulzenauer; last updated: <span id="updated"></span>
+</footer>
+</main>
+
+<div id="lightbox" aria-label="Image viewer">
+  <button type="button" aria-label="Close">&times;</button>
+  <img alt="">
+</div>
+
+
+<script>
+const box = document.getElementById("lightbox");
+const preview = box.querySelector("img");
+const caption = document.getElementById("lightbox-caption");
+
+document.querySelectorAll(".gallery img").forEach((img) => {
+  img.addEventListener("click", () => {
+    preview.src = img.src;
+    preview.alt = img.alt;
+
+    // Get the caption from the image's figure
+    const figure = img.closest("figure");
+    const figcaption = figure?.querySelector("figcaption");
+
+    caption.textContent = figcaption
+      ? figcaption.textContent
+      : img.alt;
+
+    box.classList.add("open");
+  });
+});
+
+box.addEventListener("click", (event) => {
+  if (event.target === box || event.target.tagName === "BUTTON") {
+    box.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    box.classList.remove("open");
+  }
+});
+</script>
+
+
+<script>document.getElementById("updated").textContent=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});</script>
+</body></html>
